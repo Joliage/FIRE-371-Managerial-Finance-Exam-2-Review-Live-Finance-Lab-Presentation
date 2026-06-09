@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIRE 371 - Exam 2 Review: Chapters 4-5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* ===== BONE THEME #E7DECC ===== */
+      --bone: #E7DECC;
+      --bg: #E7DECC;
+      --paper: #f3ecdd;
+      --ink: #2a2519;
+      --ink-soft: #574e3d;
+      --muted: #6b6150;
+      --faint: #978c76;
+      --line: rgba(42,37,25,.16);
+      --line-soft: rgba(42,37,25,.09);
+      --panel: rgba(255,255,255,.52);
+      --panel-strong: rgba(255,255,255,.76);
+
+      /* accent palette tuned to sit on bone */
+      --indigo: #3a4a78;
+      --teal: #2c6f64;
+      --rust: #b35138;
+      --gold: #b9852a;
+      --plum: #7c4660;
+      --moss: #5f6d34;
+
+      --shadow: 0 22px 50px rgba(70,58,30,.16);
+      --shadow-sm: 0 8px 22px rgba(70,58,30,.12);
+      --radius: 14px;
+      --radius-sm: 9px;
+      font-family: 'Outfit', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body {
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% -4%, rgba(58,74,120,.12), transparent 38%),
+        radial-gradient(circle at 92% 8%, rgba(44,111,100,.10), transparent 34%),
+        radial-gradient(circle at 80% 98%, rgba(179,81,56,.09), transparent 40%),
+        var(--bone);
+    }
+    button { font: inherit; color: inherit; }
+
+    .deck { height: 100vh; display: grid; grid-template-rows: 1fr auto; }
+    .slides { position: relative; min-height: 0; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(22px, 3.6vw, 54px) clamp(22px, 4vw, 60px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px) scale(.99);
+      transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1);
+      overflow: hidden;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); }
+
+    .slide-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--indigo);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -0.01em; font-family: 'Fraunces', Georgia, serif; }
+    h1 { font-size: clamp(38px, 6.4vw, 80px); line-height: .98; max-width: 16ch; font-weight: 800; }
+    h2 { font-size: clamp(27px, 3.7vw, 50px); line-height: 1.02; font-weight: 800; }
+    h3 { font-size: clamp(17px, 1.9vw, 24px); font-weight: 600; }
+    h4 { font-size: clamp(15px, 1.4vw, 18px); font-weight: 600; font-family: 'Outfit', sans-serif; }
+    p { margin: 0; color: var(--muted); font-size: clamp(15px, 1.32vw, 19px); line-height: 1.5; }
+    .slide-no { color: var(--faint); font-weight: 700; font-size: 14px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; }
+
+    .content { min-height: 0; display: grid; gap: 16px; align-content: center; overflow-y: auto; padding-right: 4px; }
+    .content::-webkit-scrollbar { width: 8px; }
+    .content::-webkit-scrollbar-thumb { background: rgba(42,37,25,.2); border-radius: 8px; }
+    .two { grid-template-columns: 1fr 1fr; align-items: stretch; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .four { grid-template-columns: repeat(4, 1fr); }
+    .split-wide { grid-template-columns: 1.08fr .92fr; align-items: stretch; }
+    .split-lead { grid-template-columns: .9fr 1.1fr; align-items: stretch; }
+    .grid { display: grid; gap: 14px; }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius);
+      padding: clamp(15px, 1.9vw, 26px);
+      min-width: 0;
+      backdrop-filter: blur(2px);
+    }
+    .panel.solid { background: var(--panel-strong); }
+    .panel h3 { margin-bottom: 9px; color: var(--ink); }
+    .panel h4 { margin-bottom: 8px; color: var(--ink); }
+    .panel p + p { margin-top: 9px; }
+    .accent-indigo { border-left: 4px solid var(--indigo); }
+    .accent-teal { border-left: 4px solid var(--teal); }
+    .accent-rust { border-left: 4px solid var(--rust); }
+    .accent-gold { border-left: 4px solid var(--gold); }
+    .accent-plum { border-left: 4px solid var(--plum); }
+    .accent-moss { border-left: 4px solid var(--moss); }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.5);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .pill.dark { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+
+    .big-number { display: block; color: var(--ink); font-size: clamp(30px, 4.4vw, 58px); line-height: 1; font-weight: 800; font-family: 'Fraunces', serif; margin-bottom: 5px; }
+    .big-number.teal { color: var(--teal); }
+    .big-number.rust { color: var(--rust); }
+    .big-number.indigo { color: var(--indigo); }
+    .big-number.gold { color: var(--gold); }
+    .label { color: var(--muted); font-size: 14px; line-height: 1.35; }
+
+    .list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .list li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: clamp(14.5px, 1.2vw, 17.5px);
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: .62em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--indigo);
+    }
+    .list.teal li::before { background: var(--teal); }
+    .list.rust li::before { background: var(--rust); }
+    .list.gold li::before { background: var(--gold); }
+    .list li strong { color: var(--ink); font-weight: 600; }
+    .list.check li::before {
+      content: "✓";
+      background: none;
+      color: var(--teal);
+      font-weight: 800;
+      top: .05em;
+      left: 0;
+      width: auto; height: auto;
+      font-size: 1.05em;
+    }
+    .list.tight { gap: 7px; }
+    .list.tight li { font-size: clamp(13.5px, 1.05vw, 16px); padding-left: 22px; }
+
+    .code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #2a2519;
+      border: 1px solid rgba(42,37,25,.4);
+      border-radius: var(--radius-sm);
+      padding: 15px 16px;
+      color: #efe6d2;
+      font-size: clamp(12px, 1vw, 14.5px);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .code .cm { color: #978c76; font-style: italic; }
+    .code .kw { color: #d99a4e; font-weight: 600; }
+    .code .nm { color: #7fc8b8; }
+    .code .st { color: #c9b87a; }
+    .code .fn { color: #e0b06a; }
+
+    /* formula display */
+    .formula {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(255,255,255,.6);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      color: var(--ink);
+      font-size: clamp(14px, 1.25vw, 18px);
+      font-weight: 500;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .formula .var { color: var(--teal); font-weight: 700; }
+    .formula .op { color: var(--rust); }
+    .formula.left { text-align: left; }
+
+    /* tables */
+    .table { width: 100%; border-collapse: collapse; color: var(--muted); font-size: clamp(13px, 1.08vw, 16px); }
+    .table th, .table td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 11px; vertical-align: top; }
+    .table th { color: var(--ink); font-weight: 700; font-family: 'Outfit', sans-serif; }
+    .table tr:last-child td { border-bottom: none; }
+    .table td.num, .table th.num { text-align: right; font-family: 'JetBrains Mono', monospace; }
+    .table .total td { border-top: 2px solid var(--ink); font-weight: 700; color: var(--ink); }
+    .table .sub td { color: var(--ink); font-weight: 600; }
+
+    /* badge / tag */
+    .tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(58,74,120,.13);
+      color: var(--indigo);
+      letter-spacing: .03em;
+    }
+    .tag.teal { background: rgba(44,111,100,.14); color: var(--teal); }
+    .tag.rust { background: rgba(179,81,56,.14); color: var(--rust); }
+    .tag.gold { background: rgba(185,133,42,.16); color: #876018; }
+
+    /* timeline visual */
+    .timeline {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 4px 0;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .tl-node {
+      flex: 1 1 0;
+      min-width: 70px;
+      display: grid;
+      grid-template-rows: auto 22px auto;
+      gap: 6px;
+      text-align: center;
+      position: relative;
+    }
+    .tl-cf { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--ink); min-height: 18px; }
+    .tl-cf.out { color: var(--rust); }
+    .tl-cf.in { color: var(--teal); }
+    .tl-axis { position: relative; height: 22px; }
+    .tl-axis::before { content:""; position:absolute; top:50%; left:0; right:0; height:2px; background: var(--line); }
+    .tl-node:first-child .tl-axis::before { left:50%; }
+    .tl-node:last-child .tl-axis::before { right:50%; }
+    .tl-tick { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:9px; height:9px; border-radius:50%; background: var(--indigo); }
+    .tl-t { font-family:'JetBrains Mono',monospace; font-size:12px; color: var(--faint); }
+
+    /* loan-type / concept cards */
+    .concept-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: rgba(255,255,255,.5);
+    }
+    .concept-card .ico { font-size: 22px; margin-bottom: 6px; display: block; }
+    .concept-card strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 16px; }
+    .concept-card span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+
+    /* ====== INTERACTIVE LAB STYLING ====== */
+    .lab {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.6);
+      border-radius: var(--radius);
+      padding: clamp(14px,1.8vw,22px);
+      box-shadow: var(--shadow-sm);
+    }
+    .lab-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .lab-btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.5);
+      padding: 8px 14px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all .2s ease;
+    }
+    .lab-btn:hover { border-color: var(--indigo); color: var(--ink); }
+    .lab-btn.active { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+
+    .field-row { display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+    .field input, .field select {
+      font: inherit;
+      font-size: 15px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .field input:focus, .field select:focus { outline: 2px solid rgba(44,111,100,.4); border-color: var(--teal); }
+
+    .run-btn {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 11px 22px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      transition: all .2s ease;
+      box-shadow: 0 6px 16px rgba(44,111,100,.3);
+    }
+    .run-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(44,111,100,.4); }
+    .run-btn:active { transform: translateY(0); }
+    .run-btn.indigo { background: var(--indigo); box-shadow: 0 6px 16px rgba(58,74,120,.3); }
+    .run-btn.rust { background: var(--rust); box-shadow: 0 6px 16px rgba(179,81,56,.3); }
+
+    .readout {
+      margin-top: 14px;
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.5);
+      animation: popIn .3s ease both;
+    }
+    .result-line .rl-label { color: var(--ink-soft); font-size: 14px; }
+    .result-line .rl-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--ink); font-size: clamp(15px,1.4vw,19px); }
+    .result-line.headline { background: rgba(44,111,100,.12); border: 1px solid rgba(44,111,100,.3); }
+    .result-line.headline .rl-val { color: var(--teal); font-size: clamp(18px,1.7vw,23px); }
+    .result-line .work { color: var(--faint); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hint { font-size: 13px; color: var(--faint); margin-top: 8px; font-style: italic; }
+
+    /* SVG charts */
+    svg.chart { width: 100%; height: 100%; min-height: 240px; overflow: visible; }
+    .axis { stroke: rgba(42,37,25,.4); stroke-width: 1.2; }
+    .gridline { stroke: rgba(42,37,25,.1); stroke-width: 1; }
+    .axis-label { fill: var(--muted); font-size: 12px; font-family: 'JetBrains Mono', monospace; }
+    .bar { transition: opacity .2s ease; cursor: pointer; }
+    .bar:hover { opacity: .78; }
+    .curve { fill: none; stroke-width: 3; }
+    .dot { stroke: var(--paper); stroke-width: 2; cursor: pointer; }
+    .tooltip {
+      position: fixed;
+      display: none;
+      pointer-events: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      color: var(--ink);
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      z-index: 30;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .quiz-note {
+      border: 1px solid rgba(185,133,42,.4);
+      background: rgba(185,133,42,.1);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .quiz-note strong { color: #876018; }
+
+    /* controls */
+    .controls {
+      height: 66px;
+      border-top: 1px solid var(--line);
+      background: rgba(243,236,221,.85);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+    .nav-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.6);
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--ink);
+      transition: all .2s ease;
+    }
+    .nav-btn:hover { background: var(--ink); color: var(--bone); }
+    .progress { height: 5px; border-radius: 999px; background: rgba(42,37,25,.12); overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo), var(--teal), var(--gold)); transition: width .4s ease; }
+    .counter { color: var(--muted); font-weight: 700; min-width: 62px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+    .dots { display: flex; gap: 5px; justify-content: center; margin-top: 9px; flex-wrap: wrap; }
+    .dot-nav { width: 7px; height: 7px; border: 0; padding: 0; border-radius: 50%; background: rgba(42,37,25,.22); cursor: pointer; transition: all .2s ease; }
+    .dot-nav.active { background: var(--indigo); transform: scale(1.4); }
+
+    @media (max-width: 1180px) {
+      .four { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      body { overflow: auto; }
+      html, body, .deck { min-height: 100%; height: auto; }
+      .slides { min-height: calc(100vh - 66px); }
+      .slide { position: relative; display: none; min-height: calc(100vh - 66px); }
+      .slide.active { display: grid; }
+      .two, .three, .four, .split-wide, .split-lead { grid-template-columns: 1fr; }
+      .slide-head { flex-direction: column; }
+      .field-row { grid-template-columns: 1fr; }
+      .controls { position: sticky; bottom: 0; }
+    }
+    @media (max-height: 720px) {
+      .slide { padding-top: 18px; padding-bottom: 18px; }
+      h1 { font-size: clamp(32px, 5vw, 52px); }
+      .big-number { font-size: clamp(26px, 3.6vw, 42px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <main class="slides" id="slides">
+
+      <!-- ===== SLIDE 1: TITLE ===== -->
+      <section class="slide active">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">FIRE 371 - Managerial Finance</p>
+            <h1>Exam 2 Review &amp; Live TVM Lab</h1>
+            <div class="hero-meta">
+              <span class="pill dark">Chapters 4 &amp; 5</span>
+              <span class="pill">Time Value of Money</span>
+              <span class="pill">Annuities &amp; Perpetuities</span>
+              <span class="pill">APR / EAR &amp; Loans</span>
+            </div>
+          </div>
+          <div class="slide-no">01</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel solid accent-indigo">
+            <h3>What this deck covers</h3>
+            <p>A complete walkthrough of the Exam 2 material from <em>Essentials of Corporate Finance</em> (Ross, Westerfield &amp; Jordan, 10th ed.): the time value of money and discounted cash flow valuation, plus every assigned practice problem worked out with a calculator you can run right inside the slide.</p>
+            <p>Move with the arrow keys, the dots below, or the buttons. Each formula slide has a live tool — type your own numbers, press <strong>Run</strong>, and watch the answer build step by step.</p>
+          </div>
+          <div class="grid three">
+            <div class="panel"><span class="big-number indigo">4</span><span class="label">Introduction to Valuation: The Time Value of Money</span></div>
+            <div class="panel"><span class="big-number teal">5</span><span class="label">Discounted Cash Flow Valuation</span></div>
+            <div class="panel"><span class="big-number gold">9</span><span class="label">live calculators covering every assigned problem</span></div>
+            <div class="panel" style="grid-column: 1 / -1;"><span class="big-number rust">5</span><span class="label">building blocks: PV/FV &middot; multiple cash flows &middot; annuities &middot; APR/EAR &middot; loan amortization</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 2: ROADMAP ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Exam 2 Coverage Map</p>
+            <h2>From a Single Cash Flow to a Mortgage</h2>
+          </div>
+          <div class="slide-no">02</div>
+        </header>
+        <div class="content">
+          <div class="grid two">
+            <div class="panel accent-indigo">
+              <span class="tag">Chapter 4</span>
+              <h3 style="margin-top:8px;">One Cash Flow Through Time</h3>
+              <ul class="list tight">
+                <li>Time lines and the timing of cash flows</li>
+                <li>Future value &amp; compounding</li>
+                <li>Present value &amp; discounting</li>
+                <li>Solving for rate <em>r</em> and time <em>t</em></li>
+                <li>Simple vs. compound interest</li>
+              </ul>
+            </div>
+            <div class="panel accent-teal">
+              <span class="tag teal">Chapter 5</span>
+              <h3 style="margin-top:8px;">Streams of Cash Flows</h3>
+              <ul class="list tight teal">
+                <li>FV &amp; PV of multiple cash flows</li>
+                <li>Annuities (ordinary &amp; due) and perpetuities</li>
+                <li>Comparing rates: APR vs. EAR</li>
+                <li>Loan types &amp; amortization</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quiz-note">
+            <strong>Study strategy from the review sheet:</strong> attribute each question as a PV, FV, annuity, or amortization problem; draw a time line; pick the right formula. This deck lets you do exactly that — change the inputs and re-run every assigned problem as many times as you like.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 3: CH4 - TIME LINES & DEFINITIONS ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 4 - The Foundations</p>
+            <h2>Time Lines &amp; the Five Variables</h2>
+          </div>
+          <div class="slide-no">03</div>
+        </header>
+        <div class="content split-lead">
+          <div class="panel solid accent-indigo">
+            <h3>The five TVM variables</h3>
+            <ul class="list tight">
+              <li><strong>t</strong> — number of periods</li>
+              <li><strong>r</strong> — interest rate per period</li>
+              <li><strong>PV</strong> — present value (money today)</li>
+              <li><strong>FV</strong> — future value (money later)</li>
+              <li><strong>C / PMT</strong> — a recurring payment (Chapter 5)</li>
+            </ul>
+            <p style="margin-top:10px;font-size:14px;">Tick marks sit at the <em>end</em> of periods: Time 0 is today, Time 1 is the end of period one.</p>
+          </div>
+          <div class="panel">
+            <h4>A time line makes the question concrete</h4>
+            <div class="timeline">
+              <div class="tl-node"><span class="tl-cf out">−PV</span><span class="tl-axis"><span class="tl-tick"></span></span><span class="tl-t">0</span></div>
+              <div class="tl-node"><span class="tl-cf"></span><span class="tl-axis"><span class="tl-tick"></span></span><span class="tl-t">1</span></div>
+              <div class="tl-node"><span class="tl-cf"></span><span class="tl-axis"><span class="tl-tick"></span></span><span class="tl-t">2</span></div>
+              <div class="tl-node"><span class="tl-cf"></span><span class="tl-axis"><span class="tl-tick"></span></span><span class="tl-t">…</span></div>
+              <div class="tl-node"><span class="tl-cf in">+FV</span><span class="tl-axis"><span class="tl-tick"></span></span><span class="tl-t">t</span></div>
+            </div>
+            <p style="margin-top:12px;font-size:14px;">Money paid out is negative; money received is positive. Almost every Exam 2 problem reduces to placing cash flows on a line like this and choosing the matching formula.</p>
+            <div class="formula" style="margin-top:12px;"><span class="var">FV</span> <span class="op">=</span> <span class="var">PV</span> (1 <span class="op">+</span> r)<sup>t</sup></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 4: CH4 - FV/PV LAB ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 4 - Compounding &amp; Discounting &middot; Live Calculator</p>
+            <h2>Future Value &harr; Present Value</h2>
+          </div>
+          <div class="slide-no">04</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-indigo">
+            <h3>Two sides of one equation</h3>
+            <p><strong>Compounding</strong> pushes money forward in time; <strong>discounting</strong> pulls it back. They are inverses.</p>
+            <div class="formula left" style="margin-top:10px;font-size:15px;"><span class="var">FV</span> <span class="op">=</span> PV(1 <span class="op">+</span> r)<sup>t</sup></div>
+            <div class="formula left" style="margin-top:8px;font-size:15px;"><span class="var">PV</span> <span class="op">=</span> FV / (1 <span class="op">+</span> r)<sup>t</sup></div>
+            <p style="margin-top:10px;font-size:14px;">The textbook's anchor example: $100 at 10% for 3 years grows to <strong>$133.10</strong>; reversed, $100 needed in 3 years is worth <strong>$75.13</strong> today.</p>
+          </div>
+          <div class="lab">
+            <h4>Solve for FV or PV</h4>
+            <div class="lab-tabs">
+              <button class="lab-btn active" data-fvpv="fv">Find FV (compound)</button>
+              <button class="lab-btn" data-fvpv="pv">Find PV (discount)</button>
+            </div>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label id="fp_amtlabel">Present value ($)</label><input id="fp_amt" type="number" value="100" /></div>
+              <div class="field"><label>Rate per period (%)</label><input id="fp_r" type="number" value="10" step="0.1" /></div>
+              <div class="field"><label>Periods (t)</label><input id="fp_t" type="number" value="3" /></div>
+              <div class="field" style="align-self:end;"><button class="run-btn" id="runFP" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="fpOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 5: CH4 - SIMPLE VS COMPOUND VISUAL ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 4 - Simple vs. Compound &middot; Live Chart</p>
+            <h2>Why Compounding Pulls Ahead</h2>
+          </div>
+          <div class="slide-no">05</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel">
+            <h4>Watch the two curves diverge</h4>
+            <p style="font-size:13.5px;margin-bottom:10px;">Simple interest earns on the principal only; compound interest earns on prior interest too. Adjust the inputs and hover any point.</p>
+            <div class="field-row" style="grid-template-columns:1fr;">
+              <div class="field"><label>Principal ($) <span id="sc_p_v" class="tag">10,000</span></label><input id="sc_p" type="range" min="1000" max="50000" value="10000" step="1000" style="width:100%;accent-color:var(--teal);" /></div>
+              <div class="field"><label>Annual rate (%) <span id="sc_r_v" class="tag teal">8.0</span></label><input id="sc_r" type="range" min="1" max="15" value="8" step="0.5" style="width:100%;accent-color:var(--teal);" /></div>
+              <div class="field"><label>Years <span id="sc_t_v" class="tag rust">15</span></label><input id="sc_t" type="range" min="2" max="40" value="15" step="1" style="width:100%;accent-color:var(--teal);" /></div>
+            </div>
+            <div class="readout" id="scOut" style="margin-top:12px;"></div>
+          </div>
+          <div class="panel solid" style="display:grid;grid-template-rows:auto 1fr;">
+            <h4>Balance over time</h4>
+            <svg class="chart" id="scChart" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 6: CH4 - SOLVE FOR r LAB (P6, P8, P13) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 4 - Problems 6, 8, 13 &middot; Live Calculator</p>
+            <h2>Solving for the Interest Rate</h2>
+          </div>
+          <div class="slide-no">06</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-rust">
+            <h3>Rearrange for r</h3>
+            <p>When you know PV, FV, and t, solve the FV equation for the rate.</p>
+            <div class="formula left" style="margin-top:10px;font-size:15px;"><span class="var">r</span> <span class="op">=</span> (FV / PV)<sup>1/t</sup> <span class="op">−</span> 1</div>
+            <h4 style="margin-top:14px;">Assigned problems</h4>
+            <ul class="list tight rust">
+              <li><strong>P6:</strong> $53,000 → $235,000 over 18 yrs → 8.63%</li>
+              <li><strong>P8:</strong> $0.01 → $300,000 over 225 yrs → 7.95%</li>
+              <li><strong>P13:</strong> $150 → $2,160,000 over 123 yrs → 8.10%</li>
+            </ul>
+          </div>
+          <div class="lab">
+            <h4>Implied-rate calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Present value ($)</label><input id="r_pv" type="number" value="53000" /></div>
+              <div class="field"><label>Future value ($)</label><input id="r_fv" type="number" value="235000" /></div>
+              <div class="field"><label>Periods (t)</label><input id="r_t" type="number" value="18" /></div>
+              <div class="field" style="align-self:end;"><button class="run-btn rust" id="runRate" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="rateOut"></div>
+            <p class="hint">Try the three assigned sets above — each lands on the answer-key rate.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 7: CH4 - SOLVE FOR t LAB (P7, P9) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 4 - Problems 7, 9 &middot; Live Calculator</p>
+            <h2>Solving for Time</h2>
+          </div>
+          <div class="slide-no">07</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-gold">
+            <h3>Rearrange for t with logs</h3>
+            <div class="formula left" style="margin-top:6px;font-size:15px;"><span class="var">t</span> <span class="op">=</span> ln(FV / PV) / ln(1 <span class="op">+</span> r)</div>
+            <p style="margin-top:12px;font-size:14px;"><strong>Problem 7's lesson:</strong> the time to <em>quadruple</em> your money is exactly twice the time to <em>double</em> it (at 5.3%: 13.42 yrs → 26.84 yrs). The starting and ending dollar amounts don't matter — only the ratio does.</p>
+            <div class="quiz-note" style="margin-top:12px;">P9: how long for $35,000 to reach $175,000 at 2.9%? → 56.30 years.</div>
+          </div>
+          <div class="lab">
+            <h4>Time-to-grow calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Present value ($)</label><input id="t_pv" type="number" value="1" /></div>
+              <div class="field"><label>Future value ($)</label><input id="t_fv" type="number" value="2" /></div>
+              <div class="field"><label>Rate per period (%)</label><input id="t_r" type="number" value="5.3" step="0.1" /></div>
+              <div class="field" style="align-self:end;"><button class="run-btn indigo" id="runTime" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="timeOut"></div>
+            <p class="hint">Set FV = 2×PV for doubling, 4×PV for quadrupling.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 8: CH4 - PV LUMP SUM (P10) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 4 - Problem 10 &middot; Live Calculator</p>
+            <h2>Present Value of a Lump Sum</h2>
+          </div>
+          <div class="slide-no">08</div>
+        </header>
+        <div class="content split-lead">
+          <div class="panel accent-teal">
+            <h3>The classic discounting problem</h3>
+            <p>A future payout of <strong>$645,000,000</strong> arrives in 25 years. At a 5.5% discount rate, what is it worth today?</p>
+            <div class="formula left" style="margin-top:12px;font-size:14px;"><span class="var">PV</span> <span class="op">=</span> $645M / (1.055)<sup>25</sup></div>
+            <div class="quiz-note" style="margin-top:12px;">Answer key: <strong>$169,140,739.02</strong> — barely a quarter of the headline number, because 25 years of discounting is powerful.</div>
+          </div>
+          <div class="lab">
+            <h4>Lump-sum PV calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Future value ($)</label><input id="pv_fv" type="number" value="645000000" /></div>
+              <div class="field"><label>Rate per period (%)</label><input id="pv_r" type="number" value="5.5" step="0.1" /></div>
+              <div class="field"><label>Periods (t)</label><input id="pv_t" type="number" value="25" /></div>
+              <div class="field" style="align-self:end;"><button class="run-btn" id="runPV" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="pvOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 9: CH5 - MULTIPLE CASH FLOWS LAB (P1, P3) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Problems 1 &amp; 3 &middot; Live Calculator</p>
+            <h2>PV &amp; FV of an Uneven Cash-Flow Stream</h2>
+          </div>
+          <div class="slide-no">09</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-indigo">
+            <h3>Discount (or compound) each one, then add</h3>
+            <p>When cash flows differ each period, there's no shortcut — value every flow individually and sum.</p>
+            <div class="formula left" style="margin-top:10px;font-size:14px;"><span class="var">PV</span> <span class="op">=</span> Σ C<sub>t</sub> / (1 <span class="op">+</span> r)<sup>t</sup></div>
+            <h4 style="margin-top:12px;">Assigned</h4>
+            <ul class="list tight">
+              <li><strong>P1 (PV):</strong> $570, $430, $840, $1,230 → at 10% = $2,344.76</li>
+              <li><strong>P3 (FV):</strong> $865, $1,040, $1,290, $1,385 → at 8% = $5,080.91 (last flow not compounded)</li>
+            </ul>
+          </div>
+          <div class="lab">
+            <h4>Stream calculator</h4>
+            <div class="lab-tabs">
+              <button class="lab-btn active" data-stream="pv">Present value</button>
+              <button class="lab-btn" data-stream="fv">Future value</button>
+            </div>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>CF year 1 ($)</label><input id="s_c1" type="number" value="570" /></div>
+              <div class="field"><label>CF year 2 ($)</label><input id="s_c2" type="number" value="430" /></div>
+              <div class="field"><label>CF year 3 ($)</label><input id="s_c3" type="number" value="840" /></div>
+              <div class="field"><label>CF year 4 ($)</label><input id="s_c4" type="number" value="1230" /></div>
+              <div class="field"><label>Rate (%)</label><input id="s_r" type="number" value="10" step="0.1" /></div>
+              <div class="field" style="align-self:end;"><button class="run-btn indigo" id="runStream" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="streamOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 10: CH5 - ANNUITY CONCEPTS ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Annuities</p>
+            <h2>Ordinary Annuity vs. Annuity Due</h2>
+          </div>
+          <div class="slide-no">10</div>
+        </header>
+        <div class="content split-lead">
+          <div class="panel solid accent-teal">
+            <h3>A level stream for a fixed time</h3>
+            <p>An <strong>annuity</strong> is an equal payment each period. The only question is <em>when</em> within the period the payment lands.</p>
+            <div class="concept-card" style="margin-top:12px;">
+              <strong>Ordinary annuity</strong>
+              <span>Payments at the <em>end</em> of each period (most loans, bonds). The default.</span>
+            </div>
+            <div class="concept-card" style="margin-top:10px;">
+              <strong>Annuity due</strong>
+              <span>Payments at the <em>beginning</em> of each period (rent, leases).</span>
+            </div>
+            <div class="formula" style="margin-top:12px;font-size:13.5px;">Due <span class="op">=</span> Ordinary <span class="op">×</span> (1 <span class="op">+</span> r)</div>
+          </div>
+          <div class="panel">
+            <h4>The two annuity formulas</h4>
+            <div class="formula left" style="font-size:13.5px;"><span class="var">PVA</span> <span class="op">=</span> C · {1 <span class="op">−</span> [1/(1+r)<sup>t</sup>]} / r</div>
+            <div class="formula left" style="margin-top:10px;font-size:13.5px;"><span class="var">FVA</span> <span class="op">=</span> C · {[(1+r)<sup>t</sup> <span class="op">−</span> 1] / r}</div>
+            <p style="margin-top:12px;font-size:14px;">The bracketed terms are the <strong>annuity factors</strong>. To solve for the payment C, divide the known value by its factor — exactly what Problems 5 and 20 ask.</p>
+            <div class="quiz-note" style="margin-top:12px;">Shifting an ordinary annuity to an annuity due just multiplies the answer by (1 + r), because every payment moves one period earlier.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 11: CH5 - ANNUITY ENGINE (CENTERPIECE: P4, P5, P20) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Annuity Engine &middot; Multi-Mode Calculator</p>
+            <h2>Solve Any Annuity: PV, FV, or Payment</h2>
+          </div>
+          <div class="slide-no">11</div>
+        </header>
+        <div class="content">
+          <div class="lab">
+            <div class="lab-tabs" id="annTabs">
+              <button class="lab-btn active" data-ann="pv">Present value (PVA)</button>
+              <button class="lab-btn" data-ann="fv">Future value (FVA)</button>
+              <button class="lab-btn" data-ann="pmt">Solve for payment C</button>
+            </div>
+            <div class="two" style="display:grid;gap:18px;">
+              <div>
+                <div id="annPrompt" class="quiz-note" style="margin-bottom:12px;"></div>
+                <div class="field-row" style="grid-template-columns:1fr 1fr;">
+                  <div class="field"><label id="ann_l1">Payment C ($)</label><input id="ann_in1" type="number" value="6125" /></div>
+                  <div class="field"><label>Rate per period (%)</label><input id="ann_r" type="number" value="8" step="0.01" /></div>
+                  <div class="field"><label>Periods (t)</label><input id="ann_t" type="number" value="15" /></div>
+                  <div class="field" style="align-self:end;">
+                    <label style="display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600;">
+                      <input id="ann_due" type="checkbox" style="width:auto;" /> Annuity due
+                    </label>
+                  </div>
+                </div>
+                <button class="run-btn" id="runAnn" style="margin-top:14px;width:100%;">Run ▸</button>
+              </div>
+              <div class="panel solid">
+                <h4 id="annTitle">Results</h4>
+                <div class="readout" id="annOut"><p style="color:var(--faint);font-size:14px;">Pick a mode, check the pre-filled assigned values, and press Run. P4: C $6,125 at 8% — try t = 15, 40, 75.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 12: CH5 - PERPETUITY + ANNUITY-APPROACHES-PERPETUITY (P4, P10) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Problems 4 &amp; 10 &middot; Live Chart</p>
+            <h2>The Perpetuity: An Annuity That Never Ends</h2>
+          </div>
+          <div class="slide-no">12</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-plum">
+            <h3>Cash flows forever</h3>
+            <p>A <strong>perpetuity</strong> pays the same amount every period without end. Its present value is remarkably simple:</p>
+            <div class="formula" style="margin-top:10px;font-size:18px;"><span class="var">PV</span> <span class="op">=</span> C / r</div>
+            <p style="margin-top:12px;font-size:14px;"><strong>P10:</strong> $25,000 per year at 4% → $625,000.</p>
+            <p style="margin-top:8px;font-size:14px;"><strong>P4's insight:</strong> a 75-year annuity of $6,125 at 8% is worth $76,324 — within $238 of the $76,562 perpetuity. Distant cash flows barely matter, because discounting shrinks them toward zero.</p>
+          </div>
+          <div class="panel solid" style="display:grid;grid-template-rows:auto auto 1fr;">
+            <h4>How an annuity approaches its perpetuity</h4>
+            <p style="font-size:13px;margin-bottom:8px;">$6,125 per year at 8%. Watch PVA climb toward the dashed perpetuity ceiling as the term lengthens.</p>
+            <svg class="chart" id="perpChart" viewBox="0 0 460 300" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 13: CH5 - APR/EAR LAB (P12, P14, P19) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Problems 12, 14, 19 &middot; Live Calculator</p>
+            <h2>APR vs. EAR: Compounding Matters</h2>
+          </div>
+          <div class="slide-no">13</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-rust">
+            <h3>The same rate, quoted two ways</h3>
+            <ul class="list tight rust">
+              <li><strong>APR</strong> — the stated/quoted rate in contracts. Ignores how often interest compounds.</li>
+              <li><strong>EAR</strong> — the true rate once compounding is counted. This is what actually matters.</li>
+            </ul>
+            <div class="formula" style="margin-top:10px;font-size:14px;"><span class="var">EAR</span> <span class="op">=</span> [1 <span class="op">+</span> (APR/m)]<sup>m</sup> <span class="op">−</span> 1</div>
+            <div class="quiz-note" style="margin-top:12px;"><strong>P14's lesson:</strong> a higher APR isn't always the higher EAR — 14.3% monthly (15.28%) beats 14.7% semiannual (15.24%). The number of compounding periods <em>m</em> changes everything.</div>
+          </div>
+          <div class="lab">
+            <h4>APR → EAR calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>APR (%)</label><input id="e_apr" type="number" value="10.2" step="0.1" /></div>
+              <div class="field"><label>Compounding periods / yr (m)</label>
+                <select id="e_m">
+                  <option value="1">1 — annual</option>
+                  <option value="2">2 — semiannual</option>
+                  <option value="4" selected>4 — quarterly</option>
+                  <option value="12">12 — monthly</option>
+                  <option value="365">365 — daily</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column:1/-1;align-self:end;"><button class="run-btn rust" id="runEAR" style="width:100%;">Run ▸</button></div>
+            </div>
+            <div class="readout" id="earOut"></div>
+            <p class="hint">P12 sets: 10.2%/4, 18%/12, 13.5%/365, 9.5%/2 → 10.60%, 19.56%, 14.45%, 9.73%.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 14: CH5 - LOAN TYPES ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Types of Loans</p>
+            <h2>Three Ways to Repay a Loan</h2>
+          </div>
+          <div class="slide-no">14</div>
+        </header>
+        <div class="content three">
+          <div class="panel accent-indigo">
+            <span class="ico" style="font-size:22px;display:block;margin-bottom:6px;">💵</span>
+            <h3>Pure Discount</h3>
+            <p>Receive money today, repay one lump sum (interest + principal) at the end.</p>
+            <p style="margin-top:8px;font-size:13.5px;"><strong>e.g.</strong> Treasury bills, short-term business loans.</p>
+          </div>
+          <div class="panel accent-teal">
+            <span class="ico" style="font-size:22px;display:block;margin-bottom:6px;">🧾</span>
+            <h3>Interest-Only</h3>
+            <p>Pay interest each period, then repay the full principal (plus final interest) at the end.</p>
+            <p style="margin-top:8px;font-size:13.5px;"><strong>e.g.</strong> Corporate bonds.</p>
+          </div>
+          <div class="panel accent-rust">
+            <span class="ico" style="font-size:22px;display:block;margin-bottom:6px;">🏠</span>
+            <h3>Amortized</h3>
+            <p>Each payment covers interest plus part of principal, so after the last period you owe nothing.</p>
+            <p style="margin-top:8px;font-size:13.5px;"><strong>e.g.</strong> Mortgages, car loans, consumer loans.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 15: CH5 - AMORTIZATION LAB (P20) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Problem 20 &middot; Live Calculator</p>
+            <h2>The Monthly Loan Payment</h2>
+          </div>
+          <div class="slide-no">15</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-teal">
+            <h3>A loan is just a PV annuity</h3>
+            <p>The amount borrowed is the present value of all future payments. Solve the PVA equation for C.</p>
+            <div class="formula left" style="margin-top:10px;font-size:13.5px;"><span class="var">C</span> <span class="op">=</span> PV / [{1 <span class="op">−</span> (1+i)<sup>−n</sup>} / i]</div>
+            <p style="margin-top:10px;font-size:14px;">Use the <strong>periodic</strong> rate i = APR/m and the total number of payments n.</p>
+            <div class="quiz-note" style="margin-top:12px;"><strong>P20:</strong> borrow $78,500 at 4.9% APR, monthly, 60 months → payment $1,477.80, and EAR = 5.01%.</div>
+          </div>
+          <div class="lab">
+            <h4>Loan-payment calculator</h4>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Amount borrowed ($)</label><input id="l_pv" type="number" value="78500" /></div>
+              <div class="field"><label>APR (%)</label><input id="l_apr" type="number" value="4.9" step="0.1" /></div>
+              <div class="field"><label>Payments / year (m)</label><input id="l_m" type="number" value="12" /></div>
+              <div class="field"><label>Total payments (n)</label><input id="l_n" type="number" value="60" /></div>
+            </div>
+            <button class="run-btn" id="runLoan" style="margin-top:12px;width:100%;">Run ▸</button>
+            <div class="readout" id="loanOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 16: CH5 - AMORTIZATION SCHEDULE VISUAL ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Inside an Amortized Loan &middot; Live Chart</p>
+            <h2>Where Each Payment Goes</h2>
+          </div>
+          <div class="slide-no">16</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel">
+            <h4>Build a payoff schedule</h4>
+            <p style="font-size:13.5px;margin-bottom:10px;">Early payments are mostly interest; later ones are mostly principal — even though the payment is constant. Adjust and hover any bar.</p>
+            <div class="field-row" style="grid-template-columns:1fr;">
+              <div class="field"><label>Amount borrowed ($) <span id="am_pv_v" class="tag">20,000</span></label><input id="am_pv" type="range" min="2000" max="50000" value="20000" step="1000" style="width:100%;accent-color:var(--teal);" /></div>
+              <div class="field"><label>APR (%) <span id="am_apr_v" class="tag teal">8.0</span></label><input id="am_apr" type="range" min="2" max="20" value="8" step="0.5" style="width:100%;accent-color:var(--teal);" /></div>
+              <div class="field"><label>Years <span id="am_yr_v" class="tag rust">4</span></label><input id="am_yr" type="range" min="1" max="10" value="4" step="1" style="width:100%;accent-color:var(--teal);" /></div>
+            </div>
+            <div class="readout" id="amOut" style="margin-top:12px;"></div>
+          </div>
+          <div class="panel solid" style="display:grid;grid-template-rows:auto 1fr;">
+            <h4>Interest vs. principal per year</h4>
+            <svg class="chart" id="amChart" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 17: CH5 - LENGTH OF ANNUITY / WAIT TIME (P21, P32) ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Chapter 5 - Problems 21 &amp; 32 &middot; Live Calculator</p>
+            <h2>How Long Until It's Paid Off?</h2>
+          </div>
+          <div class="slide-no">17</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel accent-gold">
+            <h3>Solving an annuity for t</h3>
+            <p>Given the loan, the payment, and the rate, the number of payments comes out with logarithms.</p>
+            <div class="formula left" style="margin-top:8px;font-size:12.5px;">1/(1+r)<sup>t</sup> <span class="op">=</span> 1 <span class="op">−</span> [PVA · r / C]</div>
+            <ul class="list tight gold" style="margin-top:12px;">
+              <li><strong>P21:</strong> $17,320 loan, $400/mo, 1.4%/mo → 67.03 months</li>
+              <li><strong>P32 (simple):</strong> $95k→$255k at 4.8% simple → 35.09 years</li>
+              <li><strong>P32 (compound):</strong> same, 4.8% monthly → 20.61 years</li>
+            </ul>
+          </div>
+          <div class="lab">
+            <h4>Payoff-length calculator</h4>
+            <div class="lab-tabs">
+              <button class="lab-btn active" data-len="ann">Annuity payoff (P21)</button>
+              <button class="lab-btn" data-len="lump">Lump-sum growth (P32)</button>
+            </div>
+            <div class="field-row" style="grid-template-columns:1fr 1fr;" id="lenFields"></div>
+            <button class="run-btn indigo" id="runLen" style="margin-top:12px;width:100%;">Run ▸</button>
+            <div class="readout" id="lenOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 18: STUDY CHECKLIST ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">Exam 2 Review - Final Checklist</p>
+            <h2>Know These Cold Before the Exam</h2>
+          </div>
+          <div class="slide-no">18</div>
+        </header>
+        <div class="content two">
+          <div class="panel accent-indigo">
+            <span class="tag">Chapter 4</span>
+            <ul class="list check" style="margin-top:10px;">
+              <li>PV &amp; FV concepts and the time line</li>
+              <li>Compounding vs. discounting (they're inverses)</li>
+              <li>Solve FV = PV(1+r)<sup>t</sup> for any variable</li>
+              <li>Solve for r: (FV/PV)<sup>1/t</sup> − 1</li>
+              <li>Solve for t: ln(FV/PV)/ln(1+r)</li>
+              <li>Simple vs. compound interest</li>
+            </ul>
+          </div>
+          <div class="panel accent-teal">
+            <span class="tag teal">Chapter 5</span>
+            <ul class="list check" style="margin-top:10px;">
+              <li>PV &amp; FV of multiple (uneven) cash flows</li>
+              <li>Annuity definition; ordinary vs. due (× (1+r))</li>
+              <li>PVA and FVA formulas; solving for payment C</li>
+              <li>Perpetuity: PV = C / r</li>
+              <li>APR vs. EAR = [1+(APR/m)]<sup>m</sup> − 1</li>
+              <li>Loan types &amp; amortization; solving for n</li>
+            </ul>
+          </div>
+          <div class="quiz-note" style="grid-column:1/-1;">
+            <strong>Most efficient review:</strong> for every problem, decide whether it's a PV, FV, annuity, or amortization question, sketch the time line, then apply the matching formula. Work each assigned problem at least twice — which is exactly what the nine live calculators in this deck let you do.
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 19: CLOSE ===== -->
+      <section class="slide">
+        <header class="slide-head">
+          <div>
+            <p class="kicker">FIRE 371 - Managerial Finance</p>
+            <h2>You're Ready for Exam 2</h2>
+          </div>
+          <div class="slide-no">19</div>
+        </header>
+        <div class="content split-wide">
+          <div class="panel solid accent-gold">
+            <h3>What this deck gave you</h3>
+            <ul class="list gold">
+              <li>Every Chapter 4-5 concept on the exam, in the order they build.</li>
+              <li>Nine live calculators covering all assigned problems — re-run them with any numbers.</li>
+              <li>Verified math: each worked example matches the textbook answer key exactly.</li>
+            </ul>
+          </div>
+          <div class="grid">
+            <div class="panel"><span class="big-number teal">9</span><span class="label">live calculators you can run inside the slides</span></div>
+            <div class="panel"><span class="big-number rust">100%</span><span class="label">of assigned problems verified against the answer key</span></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="controls" aria-label="Presentation controls">
+      <button class="nav-btn" id="prev" aria-label="Previous slide">&lt;</button>
+      <div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span class="counter" id="counter">1 / 19</span>
+        <button class="nav-btn" id="next" aria-label="Next slide">&gt;</button>
+      </div>
+    </nav>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    /* ============ NAVIGATION ============ */
+    const slides = [...document.querySelectorAll(".slide")];
+    const dots = document.getElementById("dots");
+    const progressBar = document.getElementById("progressBar");
+    const counter = document.getElementById("counter");
+    let current = 0;
+
+    slides.forEach((slide, i) => {
+      const no = slide.querySelector(".slide-no");
+      if (no) no.textContent = String(i + 1).padStart(2, "0");
+      const dot = document.createElement("button");
+      dot.className = "dot-nav" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+      dot.addEventListener("click", () => go(i));
+      dots.appendChild(dot);
+    });
+
+    function go(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+      [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === current));
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      drawForSlide();
+    }
+
+    document.getElementById("prev").addEventListener("click", () => go(current - 1));
+    document.getElementById("next").addEventListener("click", () => go(current + 1));
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "select") return;
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
+      if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
+      if (e.key === "Home") go(0);
+      if (e.key === "End") go(slides.length - 1);
+    });
+
+    /* ============ HELPERS ============ */
+    const $ = id => document.getElementById(id);
+    const num = id => parseFloat($(id).value) || 0;
+    const usd = x => "$" + Math.round(x).toLocaleString("en-US");
+    const usd2 = x => "$" + x.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+    const pct = (x, d=2) => (x*100).toFixed(d) + "%";
+    const ln = Math.log;
+    const pow = Math.pow;
+
+    function row(label, val, opts={}) {
+      const cls = opts.headline ? "result-line headline" : "result-line";
+      const work = opts.work ? `<div class="work">${opts.work}</div>` : "";
+      return `<div class="${cls}"><div><div class="rl-label">${label}</div>${work}</div><div class="rl-val">${val}</div></div>`;
+    }
+    // annuity factors
+    const pvFactor = (r,t) => (1 - pow(1+r,-t)) / r;
+    const fvFactor = (r,t) => (pow(1+r,t) - 1) / r;
+
+    /* ============ FV/PV LAB (Ch4) ============ */
+    let fvpvMode = "fv";
+    document.querySelectorAll("[data-fvpv]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fvpvMode = btn.dataset.fvpv;
+        document.querySelectorAll("[data-fvpv]").forEach(b => b.classList.toggle("active", b === btn));
+        $("fp_amtlabel").textContent = fvpvMode === "fv" ? "Present value ($)" : "Future value ($)";
+        $("fp_amt").value = fvpvMode === "fv" ? "100" : "100";
+        $("fpOut").innerHTML = "";
+      });
+    });
+    $("runFP").addEventListener("click", () => {
+      const amt = num("fp_amt"), r = num("fp_r")/100, t = num("fp_t");
+      if (fvpvMode === "fv") {
+        const fv = amt * pow(1+r, t);
+        $("fpOut").innerHTML =
+          row("Growth factor (1+r)^t", pow(1+r,t).toFixed(4), {work:`(1+${r.toFixed(4)})^${t}`}) +
+          row("Future value", usd2(fv), {headline:true, work:`${usd(amt)} × ${pow(1+r,t).toFixed(4)}`});
+      } else {
+        const pv = amt / pow(1+r, t);
+        $("fpOut").innerHTML =
+          row("Discount factor 1/(1+r)^t", (1/pow(1+r,t)).toFixed(4), {work:`1 / (1+${r.toFixed(4)})^${t}`}) +
+          row("Present value", usd2(pv), {headline:true, work:`${usd(amt)} ÷ ${pow(1+r,t).toFixed(4)}`});
+      }
+    });
+    $("runFP").click();
+
+    /* ============ SIMPLE VS COMPOUND CHART (Ch4) ============ */
+    const tooltip = $("tooltip");
+    function scSync(){
+      $("sc_p_v").textContent = (+$("sc_p").value).toLocaleString();
+      $("sc_r_v").textContent = (+$("sc_r").value).toFixed(1);
+      $("sc_t_v").textContent = $("sc_t").value;
+    }
+    function drawScChart(){
+      const svg = $("scChart"); if(!svg) return;
+      scSync();
+      const P = +$("sc_p").value, r = +$("sc_r").value/100, T = +$("sc_t").value;
+      const simple = t => P*(1 + r*t);
+      const comp = t => P*pow(1+r,t);
+      const compEnd = comp(T), simpEnd = simple(T);
+      $("scOut").innerHTML =
+        row("Compound balance", usd2(compEnd), {headline:true, work:`${usd(P)} × (1+${r.toFixed(3)})^${T}`}) +
+        row("Simple balance", usd2(simpEnd), {work:`${usd(P)} × (1 + ${r.toFixed(3)}×${T})`}) +
+        row("Extra from compounding", usd2(compEnd - simpEnd));
+      const W=460,H=320,pad={t:20,r:18,b:42,l:64};
+      const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+      const maxV = compEnd*1.05;
+      const sx = t => pad.l + (t/T)*plotW;
+      const sy = v => pad.t + plotH - (v/maxV)*plotH;
+      let g="";
+      for(let i=0;i<=4;i++){ const v=maxV*i/4, y=sy(v);
+        g+=`<line class="gridline" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"></line>`;
+        g+=`<text class="axis-label" x="${pad.l-8}" y="${y+4}" text-anchor="end">$${Math.round(v/1000)}k</text>`;
+      }
+      g+=`<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}"></line>`;
+      g+=`<line class="axis" x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}"></line>`;
+      [0,Math.round(T/2),T].forEach(t=>{ g+=`<text class="axis-label" x="${sx(t)}" y="${H-pad.b+18}" text-anchor="middle">${t}y</text>`; });
+      const N=60;
+      const path = f => { let d=""; for(let k=0;k<=N;k++){ const t=T*k/N; d+=(k?"L":"M")+sx(t).toFixed(1)+","+sy(f(t)).toFixed(1)+" "; } return d; };
+      g+=`<path class="curve" d="${path(simple)}" stroke="var(--gold)"></path>`;
+      g+=`<path class="curve" d="${path(comp)}" stroke="var(--teal)"></path>`;
+      g+=`<text x="${sx(T)-4}" y="${sy(compEnd)-6}" text-anchor="end" style="fill:var(--teal);font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;">compound</text>`;
+      g+=`<text x="${sx(T)-4}" y="${sy(simpEnd)+16}" text-anchor="end" style="fill:var(--gold);font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;">simple</text>`;
+      // hover dots at each integer year
+      for(let t=0;t<=T;t++){
+        [["comp",comp(t),"var(--teal)"],["simp",simple(t),"var(--gold)"]].forEach(([nm,v,c])=>{
+          g+=`<circle class="dot" cx="${sx(t)}" cy="${sy(v)}" r="3.2" fill="${c}" data-t="${t}" data-v="${v.toFixed(2)}" data-k="${nm}"></circle>`;
+        });
+      }
+      svg.innerHTML=g;
+      svg.querySelectorAll(".dot").forEach(d=>{
+        d.addEventListener("mousemove",e=>{
+          tooltip.style.display="block";
+          tooltip.style.left=(e.clientX+12)+"px"; tooltip.style.top=(e.clientY+12)+"px";
+          tooltip.innerHTML=`<strong>year ${d.dataset.t}</strong><br>${d.dataset.k==="comp"?"compound":"simple"}: $${(+d.dataset.v).toLocaleString()}`;
+        });
+        d.addEventListener("mouseleave",()=>tooltip.style.display="none");
+      });
+    }
+    ["sc_p","sc_r","sc_t"].forEach(id=>$(id).addEventListener("input",drawScChart));
+
+    /* ============ SOLVE FOR r (Ch4 P6/8/13) ============ */
+    $("runRate").addEventListener("click", () => {
+      const pv=num("r_pv"), fv=num("r_fv"), t=num("r_t");
+      const r = pow(fv/pv, 1/t) - 1;
+      $("rateOut").innerHTML =
+        row("FV / PV ratio", (fv/pv).toLocaleString(undefined,{maximumFractionDigits:2}), {work:`${usd(fv)} ÷ ${usd(pv)}`}) +
+        row("Implied rate r", pct(r), {headline:true, work:`(FV/PV)^(1/${t}) − 1`});
+    });
+    $("runRate").click();
+
+    /* ============ SOLVE FOR t (Ch4 P7/9) ============ */
+    $("runTime").addEventListener("click", () => {
+      const pv=num("t_pv"), fv=num("t_fv"), r=num("t_r")/100;
+      const t = ln(fv/pv)/ln(1+r);
+      const unit = pv<=10 && fv<=10 ? "periods" : "years";
+      $("timeOut").innerHTML =
+        row("Growth multiple", (fv/pv).toFixed(2)+"×", {work:`${usd2(fv)} ÷ ${usd2(pv)}`}) +
+        row("Time required", t.toFixed(2) + " " + unit, {headline:true, work:`ln(${(fv/pv).toFixed(2)}) ÷ ln(1+${r.toFixed(3)})`});
+    });
+    $("runTime").click();
+
+    /* ============ PV LUMP SUM (Ch4 P10) ============ */
+    $("runPV").addEventListener("click", () => {
+      const fv=num("pv_fv"), r=num("pv_r")/100, t=num("pv_t");
+      const pv = fv/pow(1+r,t);
+      $("pvOut").innerHTML =
+        row("Discount factor", (1/pow(1+r,t)).toFixed(5), {work:`1 / (1+${r.toFixed(3)})^${t}`}) +
+        row("Present value", usd2(pv), {headline:true, work:`${usd(fv)} × ${(1/pow(1+r,t)).toFixed(5)}`});
+    });
+    $("runPV").click();
+
+    /* ============ UNEVEN STREAM (Ch5 P1/3) ============ */
+    let streamMode = "pv";
+    document.querySelectorAll("[data-stream]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        streamMode = btn.dataset.stream;
+        document.querySelectorAll("[data-stream]").forEach(b => b.classList.toggle("active", b === btn));
+        if (streamMode === "fv") {
+          $("s_c1").value=865; $("s_c2").value=1040; $("s_c3").value=1290; $("s_c4").value=1385; $("s_r").value=8;
+        } else {
+          $("s_c1").value=570; $("s_c2").value=430; $("s_c3").value=840; $("s_c4").value=1230; $("s_r").value=10;
+        }
+        $("streamOut").innerHTML="";
+      });
+    });
+    $("runStream").addEventListener("click", () => {
+      const cfs=[num("s_c1"),num("s_c2"),num("s_c3"),num("s_c4")], r=num("s_r")/100;
+      if (streamMode === "pv") {
+        let total=0; const parts=cfs.map((c,i)=>{const v=c/pow(1+r,i+1); total+=v; return `${usd(c)}/(1+r)^${i+1}`;});
+        $("streamOut").innerHTML =
+          cfs.map((c,i)=>row(`Year ${i+1} → today`, usd2(c/pow(1+r,i+1)), {work:`${usd(c)} ÷ ${pow(1+r,i+1).toFixed(3)}`})).join("") +
+          row("Total present value", usd2(total), {headline:true, work:"sum of discounted flows"});
+      } else {
+        const n=cfs.length; let total=0;
+        $("streamOut").innerHTML =
+          cfs.map((c,i)=>{const v=c*pow(1+r,n-1-i); total+=v; return row(`Year ${i+1} → year ${n}`, usd2(v), {work:`${usd(c)} × (1+r)^${n-1-i}`});}).join("") +
+          row(`Total future value (yr ${n})`, usd2(total), {headline:true, work:"last flow not compounded"});
+      }
+    });
+    $("runStream").click();
+
+    /* ============ ANNUITY ENGINE (Ch5 P4/5/20) ============ */
+    let annMode = "pv";
+    const annPrompts = {
+      pv: "<strong>Present value mode (P4).</strong> Value today of C per period for t periods. Try C $6,125 at 8% with t = 15 → $52,426.81.",
+      fv: "<strong>Future value mode.</strong> What a stream of C grows to after t periods. Useful for retirement-savings problems.",
+      pmt: "<strong>Solve-for-payment mode (P5, P20).</strong> Enter the loan/goal value as 'Amount', and the calculator finds the payment C. Try $15,000 at 11% for 6 → $3,545.65."
+    };
+    function renderAnn() {
+      $("annPrompt").innerHTML = annPrompts[annMode];
+      $("ann_l1").textContent = annMode === "pmt" ? "Amount (PV) ($)" : "Payment C ($)";
+      if (annMode === "pmt") { $("ann_in1").value = 15000; $("ann_r").value = 11; $("ann_t").value = 6; }
+      else { $("ann_in1").value = 6125; $("ann_r").value = 8; $("ann_t").value = 15; }
+      $("annOut").innerHTML = `<p style="color:var(--faint);font-size:14px;">Values pre-filled — press <strong>Run</strong>.</p>`;
+    }
+    document.querySelectorAll("[data-ann]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        annMode = btn.dataset.ann;
+        document.querySelectorAll("[data-ann]").forEach(b => b.classList.toggle("active", b === btn));
+        renderAnn();
+      });
+    });
+    $("runAnn").addEventListener("click", () => {
+      const v1=num("ann_in1"), r=num("ann_r")/100, t=num("ann_t"), due=$("ann_due").checked;
+      const dueAdj = due ? (1+r) : 1;
+      if (annMode === "pv") {
+        const f=pvFactor(r,t); const pva=v1*f*dueAdj;
+        $("annOut").innerHTML =
+          row("PV annuity factor", f.toFixed(5), {work:`{1 − (1+r)^−${t}} / r`}) +
+          (due?row("Annuity-due ×(1+r)", (1+r).toFixed(4)):"") +
+          row("Present value", usd2(pva), {headline:true, work:`${usd(v1)} × ${f.toFixed(5)}${due?" × "+(1+r).toFixed(4):""}`});
+      } else if (annMode === "fv") {
+        const f=fvFactor(r,t); const fva=v1*f*dueAdj;
+        $("annOut").innerHTML =
+          row("FV annuity factor", f.toFixed(5), {work:`{(1+r)^${t} − 1} / r`}) +
+          (due?row("Annuity-due ×(1+r)", (1+r).toFixed(4)):"") +
+          row("Future value", usd2(fva), {headline:true, work:`${usd(v1)} × ${f.toFixed(5)}${due?" × "+(1+r).toFixed(4):""}`});
+      } else {
+        const f=pvFactor(r,t); const C=v1/(f*dueAdj);
+        $("annOut").innerHTML =
+          row("PV annuity factor", f.toFixed(5), {work:`{1 − (1+r)^−${t}} / r`}) +
+          row("Payment C", usd2(C), {headline:true, work:`${usd(v1)} ÷ ${(f*dueAdj).toFixed(5)}`});
+      }
+    });
+    renderAnn();
+
+    /* ============ PERPETUITY CHART (Ch5 P4/10) ============ */
+    function drawPerpChart(){
+      const svg=$("perpChart"); if(!svg) return;
+      const C=6125, r=0.08;
+      const perp = C/r;
+      const terms=[5,10,15,25,40,60,75,100];
+      const data = terms.map(t=>({t, v: C*pvFactor(r,t)}));
+      const W=460,H=300,pad={t:18,r:20,b:40,l:62};
+      const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+      const maxV=perp*1.08;
+      const sx=t=>pad.l + (t/100)*plotW;
+      const sy=v=>pad.t + plotH - (v/maxV)*plotH;
+      let g="";
+      for(let i=0;i<=4;i++){const v=maxV*i/4,y=sy(v);
+        g+=`<line class="gridline" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"></line>`;
+        g+=`<text class="axis-label" x="${pad.l-8}" y="${y+4}" text-anchor="end">$${Math.round(v/1000)}k</text>`;
+      }
+      g+=`<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}"></line>`;
+      g+=`<line class="axis" x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}"></line>`;
+      [0,25,50,75,100].forEach(t=>g+=`<text class="axis-label" x="${sx(t)}" y="${H-pad.b+18}" text-anchor="middle">${t}y</text>`);
+      // perpetuity ceiling
+      g+=`<line x1="${pad.l}" y1="${sy(perp)}" x2="${W-pad.r}" y2="${sy(perp)}" stroke="var(--plum)" stroke-width="2" stroke-dasharray="6 4"></line>`;
+      g+=`<text x="${W-pad.r}" y="${sy(perp)-6}" text-anchor="end" style="fill:var(--plum);font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;">perpetuity $${Math.round(perp).toLocaleString()}</text>`;
+      // PVA curve
+      let d=""; const N=60;
+      for(let k=0;k<=N;k++){ const t=100*k/N; d+=(k?"L":"M")+sx(t).toFixed(1)+","+sy(C*pvFactor(r,t)).toFixed(1)+" "; }
+      g+=`<path class="curve" d="${d}" stroke="var(--teal)"></path>`;
+      data.forEach(p=>{
+        g+=`<circle class="dot" cx="${sx(p.t)}" cy="${sy(p.v)}" r="4" fill="var(--teal)" data-t="${p.t}" data-v="${p.v.toFixed(2)}"></circle>`;
+      });
+      svg.innerHTML=g;
+      svg.querySelectorAll(".dot").forEach(dt=>{
+        dt.addEventListener("mousemove",e=>{
+          tooltip.style.display="block";
+          tooltip.style.left=(e.clientX+12)+"px"; tooltip.style.top=(e.clientY+12)+"px";
+          const gap = perp - (+dt.dataset.v);
+          tooltip.innerHTML=`<strong>${dt.dataset.t}-yr annuity</strong><br>PVA: $${(+dt.dataset.v).toLocaleString()}<br><span style="color:var(--faint)">$${gap.toFixed(0)} below perpetuity</span>`;
+        });
+        dt.addEventListener("mouseleave",()=>tooltip.style.display="none");
+      });
+    }
+
+    /* ============ APR/EAR (Ch5 P12/14/19) ============ */
+    $("runEAR").addEventListener("click", () => {
+      const apr=num("e_apr")/100, m=num("e_m");
+      const periodic = apr/m;
+      const ear = pow(1+periodic, m) - 1;
+      $("earOut").innerHTML =
+        row("Periodic rate (APR/m)", pct(periodic,4), {work:`${pct(apr)} ÷ ${m}`}) +
+        row("Effective annual rate", pct(ear), {headline:true, work:`(1+${periodic.toFixed(5)})^${m} − 1`});
+    });
+    $("runEAR").click();
+
+    /* ============ LOAN PAYMENT (Ch5 P20) ============ */
+    $("runLoan").addEventListener("click", () => {
+      const pv=num("l_pv"), apr=num("l_apr")/100, m=num("l_m"), n=num("l_n");
+      const i = apr/m;
+      const f = pvFactor(i,n);
+      const C = pv/f;
+      const ear = pow(1+i,m)-1;
+      const totalPaid = C*n;
+      $("loanOut").innerHTML =
+        row("Periodic rate i", pct(i,5), {work:`${pct(apr)} ÷ ${m}`}) +
+        row("PV annuity factor", f.toFixed(5), {work:`{1 − (1+i)^−${n}} / i`}) +
+        row("Payment per period", usd2(C), {headline:true, work:`${usd(pv)} ÷ ${f.toFixed(5)}`}) +
+        row("Effective annual rate", pct(ear), {work:`(1+i)^${m} − 1`}) +
+        row("Total of all payments", usd2(totalPaid), {work:`${usd2(C)} × ${n}`});
+    });
+    $("runLoan").click();
+
+    /* ============ AMORTIZATION SCHEDULE CHART (Ch5) ============ */
+    function amSync(){
+      $("am_pv_v").textContent = (+$("am_pv").value).toLocaleString();
+      $("am_apr_v").textContent = (+$("am_apr").value).toFixed(1);
+      $("am_yr_v").textContent = $("am_yr").value;
+    }
+    function drawAmChart(){
+      const svg=$("amChart"); if(!svg) return;
+      amSync();
+      const PV=+$("am_pv").value, apr=+$("am_apr").value/100, yrs=+$("am_yr").value;
+      const m=12, n=yrs*m, i=apr/m;
+      const C = PV/pvFactor(i,n);
+      // aggregate interest & principal per year
+      let bal=PV; const years=[];
+      for(let y=0;y<yrs;y++){
+        let yInt=0, yPrin=0;
+        for(let k=0;k<m;k++){ const intr=bal*i; const prin=C-intr; yInt+=intr; yPrin+=prin; bal-=prin; }
+        years.push({y:y+1, int:yInt, prin:yPrin});
+      }
+      const totalInt = years.reduce((s,a)=>s+a.int,0);
+      $("amOut").innerHTML =
+        row("Monthly payment", usd2(C), {headline:true, work:`${usd(PV)} ÷ factor`}) +
+        row("Total interest paid", usd2(totalInt), {work:`over ${n} payments`}) +
+        row("Total repaid", usd2(C*n));
+      const W=460,H=320,pad={t:20,r:18,b:42,l:58};
+      const plotW=W-pad.l-pad.r, plotH=H-pad.t-pad.b;
+      const maxV=Math.max(...years.map(a=>a.int+a.prin))*1.1;
+      const bw = plotW/years.length*0.6;
+      const sy=v=>pad.t+plotH-(v/maxV)*plotH;
+      let g="";
+      for(let k=0;k<=4;k++){const v=maxV*k/4,y=sy(v);
+        g+=`<line class="gridline" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"></line>`;
+        g+=`<text class="axis-label" x="${pad.l-8}" y="${y+4}" text-anchor="end">$${Math.round(v/1000)}k</text>`;
+      }
+      g+=`<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}"></line>`;
+      g+=`<line class="axis" x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}"></line>`;
+      years.forEach((a,idx)=>{
+        const cx=pad.l+plotW*(idx+0.5)/years.length;
+        const x=cx-bw/2;
+        const hP=(a.prin/maxV)*plotH, hI=(a.int/maxV)*plotH;
+        const yP=(H-pad.b)-hP, yI=yP-hI;
+        g+=`<rect class="bar" x="${x.toFixed(1)}" y="${yP.toFixed(1)}" width="${bw.toFixed(1)}" height="${hP.toFixed(1)}" fill="var(--teal)" data-l="Yr ${a.y} principal" data-v="${a.prin.toFixed(2)}"></rect>`;
+        g+=`<rect class="bar" x="${x.toFixed(1)}" y="${yI.toFixed(1)}" width="${bw.toFixed(1)}" height="${hI.toFixed(1)}" fill="var(--rust)" data-l="Yr ${a.y} interest" data-v="${a.int.toFixed(2)}"></rect>`;
+        g+=`<text class="axis-label" x="${cx}" y="${H-pad.b+18}" text-anchor="middle">${a.y}</text>`;
+      });
+      g+=`<rect x="${pad.l}" y="${pad.t-2}" width="11" height="11" fill="var(--teal)"></rect><text class="axis-label" x="${pad.l+16}" y="${pad.t+8}">principal</text>`;
+      g+=`<rect x="${pad.l+92}" y="${pad.t-2}" width="11" height="11" fill="var(--rust)"></rect><text class="axis-label" x="${pad.l+108}" y="${pad.t+8}">interest</text>`;
+      svg.innerHTML=g;
+      svg.querySelectorAll(".bar").forEach(b=>{
+        b.addEventListener("mousemove",e=>{
+          tooltip.style.display="block";
+          tooltip.style.left=(e.clientX+12)+"px"; tooltip.style.top=(e.clientY+12)+"px";
+          tooltip.innerHTML=`<strong>${b.dataset.l}</strong><br>$${(+b.dataset.v).toLocaleString()}`;
+        });
+        b.addEventListener("mouseleave",()=>tooltip.style.display="none");
+      });
+    }
+    ["am_pv","am_apr","am_yr"].forEach(id=>$(id).addEventListener("input",drawAmChart));
+
+    /* ============ PAYOFF LENGTH (Ch5 P21/32) ============ */
+    let lenMode = "ann";
+    function renderLen(){
+      if (lenMode === "ann") {
+        $("lenFields").innerHTML =
+          `<div class="field"><label>Loan PV ($)</label><input id="ln_pv" type="number" value="17320" /></div>`+
+          `<div class="field"><label>Payment C ($)</label><input id="ln_c" type="number" value="400" /></div>`+
+          `<div class="field"><label>Rate per period (%)</label><input id="ln_r" type="number" value="1.4" step="0.1" /></div>`+
+          `<div class="field" style="align-self:end;"><span class="hint" style="margin:0;">→ result in periods (months)</span></div>`;
+      } else {
+        $("lenFields").innerHTML =
+          `<div class="field"><label>Present value ($)</label><input id="ln_pv" type="number" value="95000" /></div>`+
+          `<div class="field"><label>Future value ($)</label><input id="ln_fv" type="number" value="255000" /></div>`+
+          `<div class="field"><label>APR (%)</label><input id="ln_apr" type="number" value="4.8" step="0.1" /></div>`+
+          `<div class="field"><label>Compounding / yr (m)</label><input id="ln_m" type="number" value="12" /></div>`;
+      }
+      $("lenOut").innerHTML="";
+    }
+    document.querySelectorAll("[data-len]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        lenMode=btn.dataset.len;
+        document.querySelectorAll("[data-len]").forEach(b=>b.classList.toggle("active", b===btn));
+        renderLen();
+      });
+    });
+    $("runLen").addEventListener("click", ()=>{
+      if (lenMode === "ann") {
+        const pv=num("ln_pv"), c=num("ln_c"), r=num("ln_r")/100;
+        const inner = 1 - (pv*r/c);
+        const t = ln(1/inner)/ln(1+r);
+        $("lenOut").innerHTML =
+          row("1 − (PV·r / C)", inner.toFixed(4), {work:`1 − (${usd(pv)}×${r.toFixed(3)} ÷ ${usd(c)})`}) +
+          row("Number of payments", t.toFixed(2)+" months", {headline:true, work:`ln(1/${inner.toFixed(4)}) ÷ ln(1+${r.toFixed(3)})`});
+      } else {
+        const pv=num("ln_pv"), fv=num("ln_fv"), apr=num("ln_apr")/100, m=num("ln_m");
+        const i=apr/m;
+        const months = ln(fv/pv)/ln(1+i);
+        const simpleYears = (fv-pv)/(pv*apr);
+        $("lenOut").innerHTML =
+          row("Simple interest wait", simpleYears.toFixed(2)+" years", {work:`(${usd(fv)}−${usd(pv)}) ÷ (${usd(pv)}×${pct(apr)})`}) +
+          row("Compound interest wait", months.toFixed(2)+" months", {work:`= ${(months/12).toFixed(2)} years`, headline:true});
+      }
+    });
+    renderLen();
+
+    /* ============ DRAW DISPATCHER ============ */
+    function drawForSlide(){
+      if (current === 4) drawScChart();    // slide 5
+      if (current === 11) drawPerpChart(); // slide 12
+      if (current === 15) drawAmChart();   // slide 16
+    }
+    window.addEventListener("resize", drawForSlide);
+
+    go(0);
+  </script>
+</body>
+</html>
